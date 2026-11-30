@@ -68,7 +68,7 @@ test('source documents are never published', () => {
 // The published CV had the phone number redacted (text removed, not covered).
 // Its text is glyph-encoded, so it can't be scanned reliably here: the hash pins
 // the verified file. If you replace the CV, redact it, verify it, then update this.
-const CV_SHA256 = '5811fc896eda8f1fbff78a2f9a0b46ebc032b55b1997a893a689fe1a29d3dc83';
+const CV_SHA256 = '573136b90f4fa3ddb1ef495ed4ad4f69fbf0f45d39cffc3b8fa0543899737d7b';
 
 test('published CV is the verified redacted version', () => {
   const pdfs = publicFiles().filter((f) => f.endsWith('.pdf'));
