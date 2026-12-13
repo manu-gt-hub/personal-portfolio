@@ -1,7 +1,7 @@
 // Rules from AGENTS.md that are easy to break by accident.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { elements, readPage } from './helpers.mjs';
+import { PAGES, elements, read, readPage } from './helpers.mjs';
 
 const html = readPage('index.html');
 const cards = elements(html, /^<(a|div) class="project"/);
@@ -140,4 +140,20 @@ test('data volumes are not repeated across sections', () => {
 test('projects section and its nav link are hidden together', () => {
   assert.match(html, /<section class="section" id="projects" hidden>/, 'the projects section should be hidden');
   assert.match(html, /<a href="#projects"[^>]* hidden>/, 'the Projects nav link should be hidden with the section');
+});
+
+// Privacy: fonts, styles and scripts are served from this site only, so no visitor IP reaches a
+// third party (Google Fonts did). Links to other sites are fine; loading resources from them is not.
+test('pages and styles load no fonts, styles or scripts from third-party domains', () => {
+  for (const page of PAGES) {
+    const doc = readPage(page);
+    const loads = [...doc.matchAll(/<(?:script|link)\b[^>]*>/g)].map((m) => m[0])
+      .filter((tag) => !/rel="(?:canonical|alternate|me)"/.test(tag));
+    for (const tag of loads) {
+      assert.ok(!/(?:src|href)="(?:https?:)?\/\//.test(tag), `${page} loads an external resource: ${tag}`);
+    }
+  }
+  const css = read('public/styles.css');
+  assert.ok(!/@import|url\(\s*["']?(?:https?:)?\/\//.test(css), 'styles.css loads an external resource');
+  assert.match(css, /@font-face/, 'fonts must be self-hosted with @font-face');
 });
