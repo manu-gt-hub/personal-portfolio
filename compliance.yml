@@ -20,11 +20,11 @@ project:
 
 roles:
   controller: self
-  processors: [cloudflare, google-fonts]   # hosting (request logs) and web fonts (visitor IP)
+  processors: [cloudflare]      # hosting (request logs); fonts are self-hosted
 
 personal_data:
   processed: true               # the owner's own data (name, email, photo, CV) and visitors' IP
-                                # addresses in Cloudflare logs and Google Fonts requests; no forms
+                                # addresses in Cloudflare logs; no forms, no third-party requests
   categories: [contact]
   special_categories: []
   data_subjects: [public]
@@ -34,7 +34,7 @@ personal_data:
 hosting:
   regions: [cloudflare-global-edge]
   providers: [cloudflare]
-  transfers_outside_eea: true   # Cloudflare (US company, global edge) and fonts.googleapis.com
+  transfers_outside_eea: true   # Cloudflare (US company, global edge)
 
 ai:
   used: false
@@ -56,4 +56,4 @@ evaluation:
   include: ["public/**", "tests/**", "*.md", "wrangler.jsonc", "package.json", ".github/**"]
   exclude: ["resources/**", "public/assets/**"]
   send_to_llm: false
-  notes: "Static personal site. Fonts are loaded from Google Fonts (visitor IP sent to Google); self-hosting them would remove that transfer. Names of AI libraries in public/index.html only describe other projects: the site itself uses no AI."
+  notes: "Static personal site. Fonts are self-hosted in public/assets/fonts (no request to Google or any other third party): keep it that way. Names of AI libraries in public/index.html only describe other projects: the site itself uses no AI."
