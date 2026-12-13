@@ -1,0 +1,59 @@
+# Compliance profile of this project.
+#
+# This file describes FACTS about the project, not the law. The legal rules live in
+# manu-gt-hub/governance-hub (module compliance). This repository is public, so it cannot
+# call the private hub from GitHub Actions: the workflow is kept as
+# .github/workflows/compliance.yml.example and the evaluation is run locally
+# (docs/runbooks/troubleshooting.md). Edit this file when the PROJECT changes.
+#
+# Use true | false | unknown for yes/no fields. "unknown" is honest and gets flagged
+# in the report; a wrong "false" silently hides obligations.
+
+schema_version: 1
+reviewed: 2026-12-13            # YYYY-MM-DD: last time you confirmed this file matches reality
+
+project:
+  name: personal-portfolio
+  client: own
+  sector: other
+  countries: [ES]               # owner in Spain; visitors from anywhere
+
+roles:
+  controller: self
+  processors: [cloudflare, google-fonts]   # hosting (request logs) and web fonts (visitor IP)
+
+personal_data:
+  processed: true               # the owner's own data (name, email, photo, CV) and visitors' IP
+                                # addresses in Cloudflare logs and Google Fonts requests; no forms
+  categories: [contact]
+  special_categories: []
+  data_subjects: [public]
+  large_scale: false
+  profiling_or_automated_decisions: false
+
+hosting:
+  regions: [cloudflare-global-edge]
+  providers: [cloudflare]
+  transfers_outside_eea: true   # Cloudflare (US company, global edge) and fonts.googleapis.com
+
+ai:
+  used: false
+  role: none
+  purposes: []
+  models: []
+  interacts_with_people: false
+  generates_content: false
+
+product:
+  public_website_or_app: true
+  sells_online: false
+  uses_cookies_or_trackers: false   # no cookies or analytics; localStorage only keeps the theme
+                                    # and language the visitor chose
+  essential_or_important_entity: false
+  product_with_digital_elements_sold: false
+
+evaluation:
+  include: ["public/**", "tests/**", "*.md", "wrangler.jsonc", "package.json", ".github/**"]
+  exclude: ["resources/**", "public/assets/**"]
+  send_to_llm: false
+  notes: "Static personal site. Fonts are loaded from Google Fonts (visitor IP sent to Google); self-hosting them would remove that transfer. Names of AI libraries in public/index.html only describe other projects: the site itself uses no AI."

@@ -94,6 +94,11 @@ To deploy by hand instead: `npx wrangler login`, then `npm run deploy`.
 
 **Custom domain:** if you add one, update the canonical link, `og:url`, `sitemap.xml` and `robots.txt` to it. In the Worker, go to *Settings → Domains & Routes → Add → Custom domain*. The domain must be on Cloudflare; the Free plan is enough.
 
+## Governance and runbooks
+
+- `compliance.yml` and `architecture.yml`: facts about the site, evaluated against `manu-gt-hub/governance-hub`. The repository is public and the hub private, so the workflows stay as `.github/workflows/*.yml.example` and the evaluation runs locally ([docs/runbooks/operations.md](docs/runbooks/operations.md#governance-compliance-and-architecture)).
+- [docs/runbooks/](docs/runbooks/README.md): step-by-step operations, troubleshooting and recovery, usable without AI.
+
 ## Workflow
 
 `main` is protected and owned via CODEOWNERS. Work on a branch, open a PR, let the `test` check pass, then merge.
