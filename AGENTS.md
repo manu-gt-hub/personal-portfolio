@@ -72,3 +72,4 @@ Never invent figures, technologies or claims that aren't in these sources. If so
 - **Tests:** run `npm test` before pushing. CI runs it too, plus a Cloudflare dry run; both must pass to merge. Fix the cause, not the test, unless the rule itself changed. When you add a content rule here, add a check for it in `tests/rules.test.mjs`.
 - **Visual changes:** check them at 1366px and 390px, in both themes and all three languages.
 - **Replacing the CV:** follow the redaction steps in the README and update `CV_SHA256`.
+- **Keep `compliance.yml`, `architecture.yml` and [docs/runbooks/](docs/runbooks/README.md) true.** A contact form, analytics, a new third-party script or font, a custom domain or an AI feature changes `compliance.yml` in the same PR; a change to deployment, checks or commands updates the runbooks. Runbooks are for a person without an AI assistant: exact commands, never "ask the agent".

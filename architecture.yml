@@ -1,0 +1,60 @@
+# Architecture profile of this project.
+#
+# FACTS about how the project is built, not recommendations. The pattern catalog lives in
+# manu-gt-hub/governance-hub (module architecture). This repository is public, so the radar
+# workflow is kept as .github/workflows/architecture.yml.example and run locally
+# (docs/runbooks/troubleshooting.md). Edit this file when the PROJECT changes.
+#
+# Use true | false | unknown for yes/no fields. "unknown" is honest and gets flagged in the
+# report; a wrong "false" silently hides recommendations.
+
+schema_version: 1
+reviewed: 2026-12-13           # YYYY-MM-DD: last time you confirmed this file matches reality
+
+project:
+  name: personal-portfolio
+  kind: [web-app]              # static, trilingual single page
+  stage: production
+
+areas: [software, deployment, testing, security]
+
+software:
+  languages: [html, css, javascript]
+  style: monolith              # one static page, no build step, no runtime dependencies
+  exposes_api: false
+  async_messaging: false
+
+data:
+  used: false
+  processing: []
+  storage: []
+  platforms: []
+  volume: small
+
+ai:
+  used: false
+  kinds: []
+  purposes: []
+  models: []
+  data_must_stay_local: false
+
+deployment:
+  targets: [serverless]        # Cloudflare Workers static assets, deployed by Workers Builds on merge
+  containers: false
+  iac: false                   # wrangler.jsonc only
+  ci_cd: true                  # test.yml on PRs + Cloudflare Workers Builds
+
+testing:
+  unit: true                   # node:test suites on content, markup, links and rules
+  integration: false
+  end_to_end: false
+
+security:
+  internet_facing: true
+  authentication: none
+  handles_secrets: false       # CI uses only GITHUB_TOKEN; the Cloudflare token lives in Cloudflare
+
+evaluation:
+  include: ["public/**", "tests/**", "*.md", "wrangler.jsonc", "package.json", ".github/**"]
+  exclude: ["resources/**", "public/assets/**"]
+  notes: ""
